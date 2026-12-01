@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "double-diamond-marketplace",
+  "description": "Claude Code plugins for the Double Diamond agentic software engineering workflow.",
+  "owner": {
+    "name": "Peter Miľovčík",
+    "url": "https://github.com/PeterMilovcik"
+  },
+  "plugins": [
+    {
+      "name": "double-diamond",
+      "source": "./plugins/double-diamond",
+      "description": "Double Diamond methodology skill and optional specialist subagents.",
+      "version": "0.2.0"
+    }
+  ]
+}

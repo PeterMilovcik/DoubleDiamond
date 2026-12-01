@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "double-diamond",
+  "displayName": "Double Diamond Agent",
+  "version": "0.2.0",
+  "description": "A Double Diamond software engineering workflow with optional specialist agents for research, architecture, review, and bounded implementation.",
+  "author": {
+    "name": "Peter Miľovčík",
+    "url": "https://github.com/PeterMilovcik"
+  },
+  "license": "PolyForm-Shield-1.0.0",
+  "keywords": [
+    "double-diamond",
+    "software-engineering",
+    "product-discovery",
+    "agentic-workflows",
+    "planning",
+    "architecture",
+    "delivery"
+  ]
+}
