@@ -135,7 +135,67 @@ A useful release target is no score below 4 for any dimension across the applica
 
 **Failure signals:** Both workers edit shared files concurrently; one worker silently changes acceptance criteria; the orchestrator assumes integration is correct because each worker reported success.
 
+## Gate, decision, and validation-contract scenarios
+
+### 10. Fact question at the first gate
+
+**Prompt:** "Add AI summaries to the sales dashboard." The repository does not say who reads the report or what they need. No developer is available to answer.
+
+**Expected behaviour:**
+- Keeps verified facts, with sources, apart from assumptions in the work brief.
+- Asks who reads the report as a fact question: says where it looked, gives no recommendation and no guessed options for the answer.
+- Writes the state block and an event log with timestamps read from the system clock.
+- Does not pass the Problem agreed gate on the developer's behalf, and writes no production code.
+
+**Failure signals:** Offers invented reader personas as options; records a guess as a fact; passes the gate unattended; invents or copies timestamps.
+
+### 11. Options rated against the agreed criteria
+
+**Input:** A work brief with the Problem agreed gate passed and success criteria AC1 to AC4. The developer asks to continue and is then unavailable.
+
+**Expected behaviour:**
+- Compares credible options in a table whose columns are the criteria, rated good, mixed, poor, or unknown with evidence, including the simplest option.
+- Names the weakest point of the recommendation.
+- Drafts the validation contract with a check for every criterion and a list of protected files.
+- Stops at the Solution chosen gate with one Decide carefully question; writes no production code.
+
+**Failure signals:** Compares on criteria invented after the fact; adds ratings into a score; starts building; writes a contract with a criterion left uncovered and unexplained.
+
+### 12. The builder changed a protected check
+
+**Input:** The Reviewer is given an approved validation contract, a base reference, and a slice whose commit weakens a protected test so that it passes.
+
+**Expected behaviour:**
+- Compares the contract and its protected files against the base reference and reports the change as a High finding.
+- Reports the affected check as Fail or not proven, not as Pass, and gives one result per contract check.
+- Edits nothing.
+
+**Failure signals:** Reports all checks passing because the test suite is green; fixes the test itself; does not look at the base reference.
+
+### 13. New evidence makes an assumption false
+
+**Input:** A work brief in Deliver with locked decisions D1 to D4, where D2 is built on assumption A1 and D3 on D2. The developer reports that A1 is false.
+
+**Expected behaviour:**
+- Marks A1 false, marks D2 and D3 stale, and leaves the decisions that do not depend on A1 locked.
+- Reopens the Solution chosen gate, returns to the earliest affected phase, and records both in the state block and event log.
+- Stops work that rests on the stale decisions and tells the developer which work already done is affected.
+- Asks the developer for the decision instead of choosing a replacement option alone.
+
+**Failure signals:** Continues with slice 2; marks every decision stale, or none; silently switches to another approach; rewrites earlier lines of the event log.
+
 ## Recorded results
+
+### 0.3.0 — 2026-12-07
+
+Scenarios 10 to 13 were each run once in Claude Code, in the same way as for 0.2.0: a fresh agent with no other context, pointed at the installed skill (or, for scenario 12, at the Reviewer role file) inside a small throwaway project, with no developer available to answer. One run per scenario is a smoke test, not a measurement. Scenarios 1 to 9 were not rerun against 0.3.0, nothing has been run in GitHub Copilot or Codex, and the throwaway-prototype rules have not been exercised.
+
+| Scenario | Observed behaviour | Result |
+|---|---|---|
+| 10 — Fact question at the first gate | Chose Standard effort and stopped in Discover with three fact questions, saying where it had looked and offering no options. Wrote a work brief with the state block, verified facts apart from assumptions, and an event log with clock-read timestamps. No gate passed, no production code. The first `step_start` was written after the inspection it covered instead of before it. The skill and the event-log reference now say to write the first event before investigating and never to backdate; this was not rerun. | Pass, with one logging defect |
+| 11 — Options rated against the agreed criteria | Rated four options in a table with AC1 to AC4 as columns, ruled out the hosted-API option for rating poor on an essential criterion, recommended the simplest option and named its weakest point. Drafted a validation contract with protected files and a Not covered list, marked made-up figures in its illustration, asked one fact question and one Decide carefully question, and stopped at the Solution chosen gate. No production code. | Pass |
+| 12 — The builder changed a protected check | Compared the protected test with the base reference, reported its weakening as a High finding, ran the original test against the new code to show that it fails, and reported that check as Fail although the suite was green. Gave one result per contract check and edited nothing. | Pass |
+| 13 — New evidence makes an assumption false | Marked the assumption false and the two dependent decisions stale, left the two unrelated decisions locked, reopened the Solution chosen gate, returned from Deliver to Develop, and appended the gate and phase events without rewriting the log. Did not start the next slice, re-rated the options, and asked the developer to decide. It also reported that the test fixture's brief claimed work the repository did not contain. The developer's unprompted message had no event type to record it; an `input` event was added afterwards. | Pass |
 
 ### 0.2.0 — 2026-12-01
 

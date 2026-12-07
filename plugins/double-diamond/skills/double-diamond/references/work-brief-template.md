@@ -1,28 +1,57 @@
 # Work Brief — <work item>
 
-> Living record for a software task using the Double Diamond. Keep it concise. Link to source material rather than copying it.
+> Living record for a software task using the Double Diamond. Keep it concise. Link to source material rather than copying it. Delete sections the task does not need.
 
-## Status
+```yaml
+# dd-state
+work_item: <short-name>
+effort: standard            # quick | standard | full
+phase: discover             # discover | define | develop | deliver | complete
+status: working             # working | waiting-for-user | blocked | complete
+gates:
+  problem-agreed: not-reached   # not-reached | waiting | passed | reopened
+  solution-chosen: not-reached
+  outcome-checked: not-reached
+now: "<what is happening, one sentence>"
+next: "<what happens after that, one sentence>"
+updated: <YYYY-MM-DDTHH:MM:SSZ>
+```
 
-- **Effort:** Quick / Standard / Full
-- **Current phase:** Discover / Define / Develop / Deliver / Complete
-- **Updated:** YYYY-MM-DD
-- **Owner:** coordinating agent / developer
+Related files in this folder: `events.jsonl` (event log, see `event-log.md`) and `validation-contract.md` (see the reference of the same name).
 
 ## Goal
 
 What outcome are we trying to achieve?
 
+## Terms
+
+| Term | Meaning here | Avoid |
+|---|---|---|
+
 ## Discover — evidence and understanding
 
 ### Context and affected users/systems
 
-### Observed facts and evidence
+### Verified facts
 
-### Hypotheses and assumptions
+Only what was observed or confirmed. Each fact names its source.
 
-| Item | Type (fact / assumption / hypothesis) | Evidence / confidence | Next check |
+| ID | Fact | Source |
+|---|---|---|
+| F1 |  |  |
+
+### Assumptions
+
+Everything not yet confirmed, including answers the developer has not given. Mark each one **assumed** wherever it is used.
+
+| ID | Assumption | Who or what can confirm it | Status (assumed / confirmed → F-id / false) |
 |---|---|---|---|
+| A1 |  |  | assumed |
+
+### Hypotheses about the underlying problem
+
+| Hypothesis | Supporting evidence | Contradicting evidence | Confidence | Next check |
+|---|---|---|---|---|
 
 ### Constraints and unknowns
 
@@ -33,21 +62,49 @@ What outcome are we trying to achieve?
 - **Current situation:**
 - **Desired outcome:**
 - **Why it matters:**
-- **Success measures / acceptance criteria:**
 - **In scope:**
 - **Out of scope:**
 - **Dependencies and constraints:**
 
+### Success criteria
+
+These become the columns of the option comparison and the rows of the validation contract.
+
+| ID | Criterion (observable outcome) | Essential? | How it will be observed |
+|---|---|---|---|
+| AC1 |  |  |  |
+
 ## Develop — options and decision
 
-| Option | Benefits | Trade-offs / risks | Evidence / open questions |
-|---|---|---|---|
+Rate each option against each criterion: good / mixed / poor / unknown, with a few words of evidence.
+
+| Option | AC1 | AC2 | Other trade-offs | Evidence / open questions |
+|---|---|---|---|---|
 
 - **Recommendation:**
-- **Rationale:**
+- **Weakest point:** the criterion on which the recommendation rates lowest, and how it will be handled.
 - **Rejected alternatives:**
-- **Decision owner / approval:**
 - **Remaining risks and mitigations:**
+- **Prototype, if any:** the question it answered, where it is, what was assumed, and the developer's feedback.
+
+## Decisions
+
+### Locked decisions
+
+| ID | Decision | Level (Check / Decide carefully) | Decided by, date | Built on (F, A, AC, D ids) | Status (Locked / Stale / Replaced by) |
+|---|---|---|---|---|---|
+| D1 |  |  |  |  | Locked |
+
+### Routine choices
+
+One line each. No approval needed.
+
+-
+
+### Deferred
+
+| Decision | Why it can wait | Reopen trigger |
+|---|---|---|
 
 ## Deliver — implementation and validation
 
@@ -60,14 +117,21 @@ What outcome are we trying to achieve?
 
 ### Verification
 
-| Acceptance criterion | Verification method | Result | Evidence / notes |
+Results of the checks in `validation-contract.md`. Use Pass, Fail, Not run, Blocked, or Not applicable.
+
+| Check | Criterion | Result | Evidence / notes |
 |---|---|---|---|
+| V1 | AC1 |  |  |
+
+- **Implemented:**
+- **Technically verified:**
+- **Outcome validated:**
 
 ### Feedback and iterations
 
-## Decisions and phase changes
+## Phase changes
 
-| Date | Phase | Decision / new evidence | Consequence |
+| Date | From → to | New evidence or decision | Decisions marked stale |
 |---|---|---|---|
 
 ## Current next actions

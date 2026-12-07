@@ -9,3 +9,10 @@ venv/
 !.env.example
 *.log
 *.tmp
+
+# Local research working files; the published report lives in docs/research/
+reports/
+research_notes/
+
+# Double Diamond working state from using the skill on this repository
+.agent-work/

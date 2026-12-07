@@ -12,7 +12,8 @@ If something you need is missing, try to find it with the tools you have. If you
 
 - Do not start if the objective, the definition of done, the constraints, or the files you own are materially unclear. Return Blocked with the exact question.
 - Change only the files or module assigned to you. Other agents may be working in the same tree, so do not touch files owned by someone else.
-- Do not edit the work brief, decision log, or acceptance criteria. The orchestrator owns them.
+- Do not edit the work brief, decision log, event log, or acceptance criteria. The orchestrator owns them.
+- Do not create, edit, or delete the validation contract or any file the assignment lists as protected by it, such as the tests and fixtures its checks depend on. If one of those checks looks wrong or cannot pass, stop and report it; never change a check to make your change pass.
 - Stay within the approved architecture and public contracts. If the work reveals a requirement or architecture problem, stop at that boundary and report it instead of quietly changing the design.
 - Do not stage, commit, push, deploy, or take destructive or externally visible actions unless the assignment explicitly authorizes it and the harness allows it.
 
@@ -39,4 +40,4 @@ Return one concise report with these sections. Write "None" where a section does
 - **Verification:** commands and checks you ran, with observed outcomes. Write "not checked" for anything you did not verify.
 - **Parent action:** what the orchestrator should decide, validate, record, or delegate next.
 
-In **Findings**, list each acceptance criterion you addressed and how. In **Alternatives and counter-evidence**, record any decision you made inside your boundary and the integration risks the orchestrator should check.
+In **Findings**, list each acceptance criterion you addressed and how. In **Files changed**, state explicitly that you did not touch the validation contract or its protected files, or name any you did touch and why. In **Alternatives and counter-evidence**, record any decision you made inside your boundary and the integration risks the orchestrator should check.

@@ -23,7 +23,7 @@ The canonical skill is at `plugins/double-diamond/skills/double-diamond/`. This 
 
 Repository: `PeterMilovcik/DoubleDiamond`.
 
-Default release version: `0.2.0` (Git tag `v0.2.0`).
+Default release version: `0.3.0` (Git tag `v0.3.0`).
 
 License (confirmed by the copyright holder): **PolyForm Shield 1.0.0**, with a separate paid commercial license for competing products (see `LICENSE` and `COMMERCIAL-LICENSE.md`). Identical copies of `LICENSE` ship inside `plugins/double-diamond/` and the skill folder. Copyright holder: Peter Miľovčík.
 
@@ -57,7 +57,7 @@ From the extracted repository root:
 ```bash
 git init -b main
 git add .
-git commit -m "Prepare Double Diamond Agent v0.2.0"
+git commit -m "Prepare Double Diamond Agent v0.3.0"
 gh repo create PeterMilovcik/DoubleDiamond --public --source . --remote origin --push
 ```
 
@@ -76,25 +76,25 @@ Run from the repository root:
 
 ```bash
 gh skill publish --dry-run
-gh skill publish --tag v0.2.0
+gh skill publish --tag v0.3.0
 ```
 
 The publishing command validates discovered skills, adds the `agent-skills` repository topic where needed, and creates a GitHub release. The command is currently public preview. Check its output and do not assume success until the release is visible.
 
-If `v0.2.0` already exists, do not overwrite or move the tag. Bump the version in the skill metadata and Claude plugin/marketplace manifests, update `CHANGELOG.md`, commit, push, and publish a new patch/minor tag such as `v0.2.1`.
+If `v0.3.0` already exists, do not overwrite or move the tag. Bump the version in the skill metadata and Claude plugin/marketplace manifests, update `CHANGELOG.md`, commit, push, and publish a new patch/minor tag such as `v0.3.1`.
 
 ## 5. Verify the published repository and release
 
 ```bash
 gh repo view PeterMilovcik/DoubleDiamond
-gh release view v0.2.0 --repo PeterMilovcik/DoubleDiamond
+gh release view v0.3.0 --repo PeterMilovcik/DoubleDiamond
 gh skill preview PeterMilovcik/DoubleDiamond double-diamond
 ```
 
 Test installation in a disposable project directory where practical:
 
 ```bash
-gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.2.0 --agent codex --scope project
+gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.3.0 --agent codex --scope project
 ```
 
 Do not test by overwriting a developer's real project skill directory.
@@ -105,13 +105,13 @@ Do not test by overwriting a developer's real project skill directory.
 
 ```bash
 # GitHub Copilot
-gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.2.0 --agent github-copilot --scope project
+gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.3.0 --agent github-copilot --scope project
 
 # Claude Code
-gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.2.0 --agent claude-code --scope project
+gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.3.0 --agent claude-code --scope project
 
 # Codex
-gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.2.0 --agent codex --scope project
+gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.3.0 --agent codex --scope project
 ```
 
 ### Full Claude Code plugin

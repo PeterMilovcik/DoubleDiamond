@@ -1,6 +1,6 @@
 # Double Diamond Agent
 
-**Version 0.2.0** · A portable Agent Skill for taking software work from an initial request to a validated implementation using the Double Diamond process.
+**Version 0.3.0** · A portable Agent Skill for taking software work from an initial request to a validated implementation using the Double Diamond process.
 
 The recommended architecture is one **Double Diamond Orchestrator** with optional, capability-based specialists. The skill works without subagents; specialists are included for Claude Code, GitHub Copilot, and OpenAI Codex.
 
@@ -10,6 +10,16 @@ The recommended architecture is one **Double Diamond Orchestrator** with optiona
 - **Define:** agree on the problem, scope, desired outcomes, and testable acceptance criteria.
 - **Develop:** explore credible solution alternatives, evaluate trade-offs, and test important assumptions.
 - **Deliver:** implement incrementally, verify behaviour, evaluate outcomes, and feed learning back into earlier phases.
+
+Around the four phases, version 0.3.0 adds:
+
+- **Three gates** for Standard and Full work: Problem agreed, Solution chosen, Outcome checked. The agent stops at each and waits for your answer.
+- **Sized decisions.** Each decision is rated by stakes and closeness, so you are asked about what matters (Check, Decide carefully), not about routine choices. Fact questions, which only you can answer, come without a guessed recommendation.
+- **Options rated against your success criteria.** The criteria you agree in Define are the columns of the comparison in Develop, and every recommendation names its weakest point.
+- **A validation contract.** The checks for each success criterion are agreed before building. The builder may not change them, and the Reviewer runs them.
+- **Decision dependencies.** Each decision records what it was built on. When something changes, the decisions that rest on it are marked stale and re-checked.
+- **A sharper work brief** with a machine-readable state block, verified facts kept apart from assumptions, and an append-only event log that shows where the time went, including time spent waiting for you.
+- **Throwaway prototypes** in Develop, with made-up parts marked as assumed and your feedback treated as evidence.
 
 The process is iterative, not a waterfall. The orchestrator owns the user's intent, current phase, canonical work brief, key decisions, delegation, synthesis, integration, and final verification.
 
@@ -26,7 +36,8 @@ DoubleDiamond/
 │       └── skills/double-diamond/       # Canonical portable Agent Skill
 │           ├── SKILL.md
 │           ├── agents/                  # Canonical specialist role prompts (source of truth)
-│           ├── references/              # Phase playbook, work brief, orchestration, handoff
+│           ├── references/              # Phase playbook, work brief, decisions, validation contract,
+│           │                            #   event log, orchestration, handoff
 │           └── LICENSE
 ├── adapters/
 │   ├── github-copilot/agents/           # VS Code Copilot .agent.md files (generated)
@@ -38,7 +49,8 @@ DoubleDiamond/
 │   └── validate.py                      # Local package checks
 ├── docs/
 │   ├── HARNESS_SUPPORT.md
-│   └── evaluation-scenarios.md          # Test scenarios and recorded results
+│   ├── evaluation-scenarios.md          # Test scenarios and recorded results
+│   └── research/                        # Background research for the roadmap
 ├── PUBLISHING.md
 ├── UPLOAD_AND_PUBLISH_WITH_AI.md        # Task brief for a coding agent
 ├── DESIGN.md
@@ -56,13 +68,13 @@ The simplest route is GitHub CLI. `gh skill` is currently documented as a public
 
 ```bash
 # GitHub Copilot
-gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.2.0 --agent github-copilot --scope project
+gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.3.0 --agent github-copilot --scope project
 
 # Claude Code (portable skill, not the full plugin)
-gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.2.0 --agent claude-code --scope project
+gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.3.0 --agent claude-code --scope project
 
 # OpenAI Codex
-gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.2.0 --agent codex --scope project
+gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.3.0 --agent codex --scope project
 ```
 
 Use `--scope user` instead of `--scope project` for a user-level installation shared across projects. The CLI chooses the target host's supported directory. VS Code Copilot documents `.github/skills/` as its native project location; compatible hosts including Copilot and Codex may also use the shared `.agents/skills/` location. Claude Code uses `.claude/skills/`.
@@ -201,6 +213,12 @@ Copyright 2026 Peter Miľovčík. Licensed under the [PolyForm Shield License 1.
 ## Credit
 
 The Double Diamond is the work of the [Design Council](https://www.designcouncil.org.uk/resources/the-double-diamond/) and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This repository adapts it for agentic software engineering. It is not affiliated with or endorsed by the Design Council.
+
+The decision triage, the rating of options on fixed criteria with a named weakest point, and the tracking of what each decision was built on follow ideas from the [grill-with-ui](https://github.com/jasonku09/grill-with-ui) skill (MIT). The text in this repository is its own.
+
+## Roadmap
+
+A local browser board that shows the diamond, a timeline of agent work and waiting time, and the decisions waiting for you is planned for 0.4.0. It will read the state block and event log that 0.3.0 defines. The reasoning is in [docs/research/software-factory-research.md](docs/research/software-factory-research.md); that report is background research, not a commitment.
 
 ## References
 

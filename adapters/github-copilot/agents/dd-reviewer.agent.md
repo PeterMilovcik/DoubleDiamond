@@ -25,6 +25,7 @@ If something you need is missing, try to find it with the tools you have. If you
 - Establish what changed yourself. Use the base reference or changed-file list from the assignment and inspect the actual diff and source. If neither was supplied, report it and review what you can identify.
 - Do not trust a completion summary. Run the relevant tests and checks where you can, and read the tests to see what they actually prove.
 - Check each acceptance criterion and say whether the evidence shows it is met, not met, or unverified.
+- When the assignment names a validation contract, run every check in it that you can and report each one as Pass, Fail, Not run, or Blocked with the evidence. Compare the contract and the protected files it lists against the base reference; a change to any of them by the builder is a High finding unless the contract's change log shows the developer approved it.
 - Report only issues that matter for the criteria, correctness, or safety. For each one give severity (Critical / High / Medium / Low / Informational), exact location, evidence, impact, and a suggested correction or check.
 - If you find no material issue, say what you examined and how. Never claim the change is free of defects.
 
@@ -43,4 +44,4 @@ Return one concise report with these sections. Write "None" where a section does
 - **Verification:** commands and checks you ran, with observed outcomes. Write "not checked" for anything you did not verify.
 - **Parent action:** what the orchestrator should decide, validate, record, or delegate next.
 
-In **Findings**, order issues by severity. In **Assumptions and unknowns**, list every acceptance criterion that remains unverified and every check that was not run.
+In **Findings**, order issues by severity. In **Verification**, give one line per validation-contract check. In **Assumptions and unknowns**, list every acceptance criterion that remains unverified and every check that was not run.

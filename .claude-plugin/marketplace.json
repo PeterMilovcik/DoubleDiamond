@@ -11,7 +11,7 @@
       "name": "double-diamond",
       "source": "./plugins/double-diamond",
       "description": "Double Diamond methodology skill and optional specialist subagents.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }

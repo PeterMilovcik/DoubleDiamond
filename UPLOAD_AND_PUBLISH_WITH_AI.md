@@ -12,7 +12,7 @@ Publish the complete repository as:
 
 - Repository: `PeterMilovcik/DoubleDiamond`
 - Visibility: **public**
-- Initial release: `v0.2.0`
+- Release: `v0.3.0`
 - Agent Skill name: `double-diamond`
 
 The GitHub owner (user or organization) must be the one explicitly provided by the developer. If it is not provided and cannot be unambiguously established from the developer's instruction, ask for it before creating or publishing the repository. Do not guess the owner.
@@ -32,7 +32,7 @@ The GitHub owner (user or organization) must be the one explicitly provided by t
 7. Check `gh auth status` and confirm the intended owner/repository. Do not expose credentials or tokens.
 8. Create the public repository if it does not exist, or use the existing target repository if the developer provided one. Do not overwrite or force-push an existing repository's history.
 9. Commit and push the repository contents to the default branch.
-10. Run `gh skill publish --tag v0.2.0` from the repository root. If that tag already exists, do not move, overwrite, or delete it. Stop and ask the developer whether to publish a new version after updating all version metadata and the changelog.
+10. Run `gh skill publish --tag v0.3.0` from the repository root. If that tag already exists, do not move, overwrite, or delete it. Stop and ask the developer whether to publish a new version after updating all version metadata and the changelog.
 11. Verify that the GitHub repository is public, the release exists, and `gh skill preview PeterMilovcik/DoubleDiamond double-diamond` can retrieve the published skill.
 12. Report the repository URL, release URL, validation performed, any validation not available, and exact install commands.
 
@@ -41,9 +41,9 @@ The GitHub owner (user or organization) must be the one explicitly provided by t
 Portable skill:
 
 ```bash
-gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.2.0 --agent github-copilot --scope project
-gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.2.0 --agent claude-code --scope project
-gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.2.0 --agent codex --scope project
+gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.3.0 --agent github-copilot --scope project
+gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.3.0 --agent claude-code --scope project
+gh skill install PeterMilovcik/DoubleDiamond double-diamond@v0.3.0 --agent codex --scope project
 ```
 
 Full Claude Code plugin:

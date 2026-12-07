@@ -17,6 +17,10 @@ optional scoped `dd-implementer` can be delegated self-contained tasks.
 Run `/double-diamond:double-diamond`, or ask Claude to "use the Double Diamond process" for a task.
 Add "Use Full effort" for ambiguous or architectural work. No further setup is needed.
 
+For Standard and Full work the agent stops at three gates (Problem agreed, Solution chosen, Outcome checked),
+agrees a validation contract with you before building, and keeps a work brief with an event log in
+`.agent-work/<work-item>/`.
+
 ## License
 
 Copyright 2026 Peter Miľovčík. [PolyForm Shield 1.0.0](LICENSE): free for any use that does not compete with

@@ -18,13 +18,13 @@ assignment:
 context:
   user_goal: "The outcome requested by the user"
   current_problem_statement: "Current agreed framing, or explicitly undecided"
-  acceptance_criteria: []
+  acceptance_criteria: []        # with their IDs (AC1, AC2, ...) and which are essential
   scope_in: []
   scope_out: []
   constraints: []
-  assumptions: []
-  relevant_findings: []
-  decisions: []
+  assumptions: []                # unconfirmed items, marked as assumed
+  relevant_findings: []          # verified facts with their sources
+  decisions: []                  # with their IDs (D1, D2, ...)
   open_questions: []
   relevant_paths_or_urls: []
 
@@ -32,7 +32,8 @@ execution:
   expected_deliverable: "What the parent needs back"
   allowed_actions: "No edits (observe only) | scoped file edits | other explicitly permitted work"
   files_or_areas_owned: []
-  files_or_areas_off_limits: []
+  files_or_areas_off_limits: []  # for an Implementer: always the validation contract and its protected files
+  validation_contract: "Path to the approved contract, or 'none yet'"
   verification_required: []
   review_inputs: "For a review: base reference or changed-file list, and the test commands to rerun"
   time_or_depth_boundary: "Stop when the decision can be informed"
@@ -51,8 +52,10 @@ The orchestrator must:
 5. Identify relevant source files and ask the specialist to verify paths before relying on them.
 6. State whether the assignment permits no edits or scoped modifications.
 7. For a review, name the base reference or the changed files and the test commands, so the Reviewer can inspect the real diff and rerun the checks instead of relying on a summary.
-8. Define the expected output and stopping condition.
-9. Never assume that the specialist has seen the parent's conversation, previously read files, invoked skills, auto-memory, or tool results.
+8. For an implementation slice, list the validation contract and its protected files as off limits. For a review at Deliver, give the path of the contract and ask for a result per check.
+9. Keep verified facts and assumptions apart in the packet, as they are in the work brief.
+10. Define the expected output and stopping condition.
+11. Never assume that the specialist has seen the parent's conversation, previously read files, invoked skills, auto-memory, or tool results.
 
 Do not pass the full work brief by default. Pass the relevant extract or tell the specialist exactly which canonical files to read. Avoid duplicate or contradictory context.
 
@@ -92,7 +95,7 @@ Commands, checks, and observed outcomes. Do not claim checks that were not run.
 What the orchestrator should decide, validate, record, or delegate next.
 ```
 
-Role-specific content goes inside these sections: the Solution Architect puts the option comparison in Findings; the Reviewer orders Findings by severity and lists unverified criteria under Assumptions and unknowns; the Implementer lists the criteria it addressed in Findings.
+Role-specific content goes inside these sections: the Solution Architect puts the option comparison in Findings, rated against the success criteria, and names the weakest point of its recommendation; the Reviewer orders Findings by severity, reports each validation-contract check under Verification, and lists unverified criteria under Assumptions and unknowns; the Implementer lists the criteria it addressed in Findings.
 
 For a small task, the report can be shorter, but it must still state status, evidence, uncertainty, and the next action.
 
@@ -128,6 +131,7 @@ Default rules:
 - The orchestrator is the sole writer of the canonical work brief and decision log.
 - An Implementer may edit only the files or module explicitly assigned to it.
 - Do not let two agents edit the same file concurrently.
+- The validation contract and the protected files it lists are off limits for an Implementer. The Reviewer compares them against the base reference.
 - Do not let a specialist change acceptance criteria, project scope, or architecture decisions. It may recommend a change; the orchestrator resolves it with the user where needed.
 - Use separate worktrees/branches for parallel code changes when the harness supports them and the work justifies the overhead.
 - Before integration, inspect the diff and run relevant verification from the orchestrator's context.

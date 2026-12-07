@@ -97,7 +97,7 @@ Select criteria that matter for this problem. Common candidates:
 - Cost and infrastructure burden.
 - Reversibility and migration risk.
 
-Avoid scoring every criterion with made-up numerical precision. Qualitative comparison is often more honest. If weighted scoring is used, explain the weights and assumptions.
+The success criteria from Define are the columns of the comparison; the candidates above are further trade-offs, not replacements for them. Rate each cell good, mixed, poor, or unknown with a few words of evidence, and do not add the ratings up. See `decision-protocol.md` for the rating rules and for how to name the weakest point of a recommendation.
 
 ### Experiment design
 
@@ -109,7 +109,7 @@ For each prototype or spike, state:
 - **Evidence:** what result would support or reject the hypothesis?
 - **Decision impact:** what will we do differently depending on the result?
 
-A spike that does not inform a decision is probably unnecessary. Mark disposable code and do not silently promote it into production.
+A spike that does not inform a decision is probably unnecessary. Mark disposable code and do not silently promote it into production. See `decision-protocol.md` for the rules on throwaway prototypes and on feedback that reopens a decision.
 
 ## Deliver — make and verify the change
 
@@ -125,10 +125,12 @@ A spike that does not inform a decision is probably unnecessary. Mark disposable
 
 ### Verification matrix
 
-| Acceptance criterion | Verification method | Result | Evidence / notes |
+The rows come from the validation contract that was approved before building (see `validation-contract.md`):
+
+| Check | Criterion | Result | Evidence / notes |
 |---|---|---|---|
 
-Use explicit result labels such as Pass, Fail, Not run, Blocked, or Not applicable. Never mark Not run as Pass.
+Use explicit result labels such as Pass, Fail, Not run, Blocked, or Not applicable. Never mark Not run as Pass. A check is changed only by the developer's decision, never by the agent that built the change.
 
 ### Product feedback
 
@@ -141,9 +143,11 @@ When real user or operational feedback is available, compare it with the origina
 
 ## Phase transition checklist
 
-| Transition | Check before moving on |
-|---|---|
-| Discover → Define | Are important findings and unknowns explicit? Is there enough evidence to frame the problem? |
-| Define → Develop | Are the problem, intended outcome, scope, constraints, and success criteria clear? |
-| Develop → Deliver | Were credible options considered? Is the recommendation justified? Are key risks manageable? |
-| Deliver → Complete | Is the agreed scope implemented? Were criteria evaluated? Are residual risks and unrun checks explicit? |
+| Transition | Gate | Check before moving on |
+|---|---|---|
+| Discover → Define | None | Are important findings and unknowns explicit? Are facts kept apart from assumptions? Is there enough evidence to frame the problem? |
+| Define → Develop | Problem agreed | Are the problem, intended outcome, scope, constraints, and success criteria clear, and has the developer agreed to them? |
+| Develop → Deliver | Solution chosen | Were credible options rated against the criteria? Is the weakest point of the recommendation named? Has the developer approved the option and the validation contract? |
+| Deliver → Complete | Outcome checked | Is the agreed scope implemented? Was every contract check run or explicitly reported as not run? Has the developer accepted the result? |
+
+Gates apply to Standard and Full work. On a return to an earlier phase, reopen every gate that no longer holds and mark the decisions built on the changed item as stale.

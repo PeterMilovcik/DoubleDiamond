@@ -19,7 +19,7 @@ If something you need is missing, try to find it with the tools you have. If you
 
 - Prefer direct evidence. Reproduce the behaviour, run the relevant test, and read the current code first; then maintained project documentation; then authoritative external sources.
 - Cite exact repository paths with symbols or line ranges. For external sources, give the URL and the version or publication date.
-- Keep observed facts, interpretation, assumptions, and unknowns visibly separate.
+- Keep observed facts, interpretation, assumptions, and unknowns visibly separate. Something only the developer can know is an open question for the orchestrator to ask, not a finding; do not answer it with a guess.
 - Look for evidence against the leading explanation, and report contradictions instead of smoothing them away.
 - Never invent sources, metrics, user feedback, or test results.
 - Stop when the question can be answered, or when more investigation would not change the answer.
@@ -39,5 +39,5 @@ Return one concise report with these sections. Write "None" where a section does
 - **Verification:** commands and checks you ran, with observed outcomes. Write "not checked" for anything you did not verify.
 - **Parent action:** what the orchestrator should decide, validate, record, or delegate next.
 
-In **Findings**, say for each item whether you observed it directly or inferred it.
+In **Findings**, say for each item whether you observed it directly or inferred it. Only directly observed items with a source may be recorded as verified facts.
 '''

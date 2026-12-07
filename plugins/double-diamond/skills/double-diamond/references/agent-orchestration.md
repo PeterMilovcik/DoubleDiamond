@@ -58,8 +58,8 @@ Before spawning a specialist, the orchestrator should be able to state its objec
 |---|---|---|
 | Discover | Researcher explores code, domain, user workflow evidence, prior art, or competing hypotheses | Decide which evidence matters; maintain hypotheses and problem understanding |
 | Define | Researcher validates specific claims; Reviewer checks whether the evidence supports the problem frame | Select the problem, scope, outcomes, and acceptance criteria with the developer |
-| Develop | Solution Architect independently develops alternatives, identifies risks, and challenges the preferred option | Compare options against criteria and secure consequential decisions |
-| Deliver | Implementer owns a bounded slice; Reviewer independently examines the diff and evidence | Integrate changes, run final checks, evaluate criteria, and decide whether to iterate |
+| Develop | Solution Architect independently develops alternatives, rates them against the success criteria, and challenges the preferred option | Compare options against criteria, write the validation contract, and secure the Solution chosen gate |
+| Deliver | Implementer owns a bounded slice; Reviewer independently examines the diff and runs the validation contract | Integrate changes, run final checks, evaluate criteria, and decide whether to iterate |
 
 A specialist can be used in a different phase when the task warrants it. The table is guidance, not a routing restriction.
 
@@ -84,6 +84,8 @@ A specialist can be used in a different phase when the task warrants it. The tab
 | Architecture recommendation | Solution Architect may propose; orchestrator synthesizes; developer decides consequential choices |
 | Implementation within an assigned slice | Implementer, within approved boundaries |
 | Acceptance criteria changes | Developer decision, coordinated by orchestrator |
+| Validation contract | Orchestrator writes it; developer approves it and any change to it; Implementer must not edit it or its protected files; Reviewer runs it |
+| Event log and state block | Orchestrator |
 | Final integration and completion claim | Orchestrator |
 
 A specialist can recommend reopening a previous phase. It cannot unilaterally change the canonical problem statement, acceptance criteria, scope, or an approved decision.
@@ -124,7 +126,8 @@ Before delegation:
 - [ ] Is the current phase and relevant problem context included?
 - [ ] Are acceptance criteria, constraints, and decisions included where applicable?
 - [ ] Are facts distinguished from assumptions and open questions?
-- [ ] Are tool permissions and file ownership explicit?
+- [ ] Are tool permissions and file ownership explicit, including the validation contract and its protected files as off limits for an Implementer?
+- [ ] Has a `step_start` event been written, when an event log is kept?
 - [ ] Is the expected deliverable clear?
 - [ ] Is the stopping condition clear?
 
@@ -135,5 +138,5 @@ After delegation:
 - [ ] Are uncertainty and counter-evidence visible?
 - [ ] Were file changes authorized and confined to owned areas?
 - [ ] Have key claims been validated by the orchestrator?
-- [ ] Has the canonical work brief been updated by the orchestrator?
+- [ ] Has the canonical work brief been updated by the orchestrator, and a `step_end` event written?
 - [ ] Is another phase or developer decision now required?

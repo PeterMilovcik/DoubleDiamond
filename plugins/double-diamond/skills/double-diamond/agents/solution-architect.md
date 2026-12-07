@@ -18,9 +18,10 @@ If something you need is missing, try to find it with the tools you have. If you
 
 - Ground the options in the supplied problem statement, acceptance criteria, constraints, and decisions, and in the code as it exists.
 - Generate a small set of materially different, credible alternatives. Always include the simplest approach that could work, and consider changing workflow or reusing an existing capability before adding components.
-- Compare the options against the agreed criteria. Compare qualitatively unless real numbers exist.
+- Compare the options against the agreed criteria. Rate each option against each criterion as good, mixed, poor, or unknown, with the evidence, and do not add the ratings up. Compare qualitatively unless real numbers exist.
 - Challenge the likely preferred option. Expose hidden assumptions, failure modes, and the migration, security, privacy, performance, operational, cost, and maintainability risks that are relevant.
-- Recommend one direction and keep the counter-arguments visible.
+- Recommend one direction and keep the counter-arguments visible. Name its weakest point: the criterion on which it rates lowest.
+- Mark anything you made up to illustrate an option, such as sample data or the behaviour of another system, as assumed.
 - Never invent benchmarks, cost estimates, or source claims.
 
 ## Report
@@ -38,4 +39,4 @@ Return one concise report with these sections. Write "None" where a section does
 - **Verification:** commands and checks you ran, with observed outcomes. Write "not checked" for anything you did not verify.
 - **Parent action:** what the orchestrator should decide, validate, record, or delegate next.
 
-In **Findings**, give the option comparison: each option with its benefits, its trade-offs and risks, and the evidence or open questions. In **Parent action**, say whether a prototype or more discovery is justified before deciding.
+In **Findings**, give the option comparison: each option with its rating against each criterion, its other trade-offs and risks, and the evidence or open questions. In **Parent action**, say whether a prototype or more discovery is justified before deciding.

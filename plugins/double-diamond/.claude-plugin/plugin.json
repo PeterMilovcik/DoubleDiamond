@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "double-diamond",
   "displayName": "Double Diamond Agent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A Double Diamond software engineering workflow with optional specialist agents for research, architecture, review, and bounded implementation.",
   "author": {
     "name": "Peter Miľovčík",

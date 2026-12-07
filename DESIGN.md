@@ -85,10 +85,25 @@ Implementation often reveals requirements and architectural facts that benefit f
 - Not a guarantee that prompts alone enforce tool or file permissions.
 - Not permission to take destructive, production, or externally visible actions.
 
-## Release scope — 0.2.0
+## Gates, decisions, and the validation contract (0.3.0)
+
+Three additions make the human's attention the thing the process protects.
+
+- **Gates.** Standard and Full work stops at Problem agreed, Solution chosen, and Outcome checked. A gate is a decision by the developer, recorded in the work brief's state block; it is not a document to produce.
+- **Sized decisions.** Decisions are sorted by stakes and closeness so that routine choices are made and logged, and only high-stakes ones interrupt. Fact questions are kept apart from decision questions, because a guessed option for a fact invites a false answer.
+- **Validation contract.** The success criteria agreed in Define become, in Develop, both the columns of the option comparison and the checks of a contract approved before building. The Implementer may not change the contract or its protected files; the Reviewer runs it and compares those files against the base reference. This links the two diamonds: what was agreed as the problem is what the result is checked against.
+
+These rules are instructions. Where a host offers enforcement, such as file permissions, separate worktrees, or branch protection, use it; the Reviewer's comparison against the base reference is the control that works in every host.
+
+The work brief also gains a machine-readable state block and an append-only event log beside it. They exist so that tools, such as the browser board planned for 0.4.0, can show the state of the work without becoming a second source of truth. The work brief stays canonical.
+
+The background research behind these choices is in `docs/research/software-factory-research.md`.
+
+## Release scope — 0.3.0
 
 - Portable core Double Diamond skill and supporting references.
 - Shared Work Context, orchestration policy, and specialist handoff contract.
+- Decision protocol, validation contract, state block, and event log.
 - Claude Code plugin and marketplace manifest.
 - Claude Code, GitHub Copilot, and OpenAI Codex specialist definitions.
 - PowerShell and Bash installation scripts.
